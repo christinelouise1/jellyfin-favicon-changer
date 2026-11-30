@@ -1,0 +1,31 @@
+name: Build Jellyfin Plugin
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+          
+      - name: Publish Plugin
+        run: dotnet publish -c Release -o ./publish
+        
+      - name: Create Zip Archive
+        run: |
+          cd ./publish
+          zip -r ../jellyfin-favicon-changer.zip *
+          
+      - name: Upload Release Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: jellyfin-favicon-changer.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
