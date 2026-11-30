@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Custom Favicon Settings</title>
+</head>
+<body>
+    <div data-role="page" class="page type-interior pluginConfigurationPage" data-require="frameworkcss">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="CustomFaviconConfigForm">
+                    <div class="inputContainer">
+                        <label class="inputLabel" for="FaviconUrl">Favicon Image URL</label>
+                        <input id="FaviconUrl" name="FaviconUrl" type="url" is="emulated-input" class="emulated-input" placeholder="https://example.com/favicon.png" />
+                        <div class="fieldDescription">
+                            Enter a direct URL to an image (.png, .ico, etc.). Leave blank to revert to the default Jellyfin favicon.
+                        </div>
+                    </div>
+                    <div>
+                        <button is="emulated-button" type="submit" class="raised button-submit block emulated-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            const CustomFaviconConfig = {
+                pluginUniqueId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'
+            };
+
+            document.querySelector('#CustomFaviconConfigForm').addEventListener('-page-show', function() {
+                ApiClient.getPluginConfiguration(CustomFaviconConfig.pluginUniqueId).then(function(config) {
+                    document.querySelector('#FaviconUrl').value = config.FaviconUrl || '';
+                });
+            });
+
+            document.querySelector('#CustomFaviconConfigForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                ApiClient.getPluginConfiguration(CustomFaviconConfig.pluginUniqueId).then(function(config) {
+                    config.FaviconUrl = document.querySelector('#FaviconUrl').value;
+                    ApiClient.updatePluginConfiguration(CustomFaviconConfig.pluginUniqueId, config).then(function(result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                    });
+                });
+                return false;
+            });
+        </script>
+    </div>
+</body>
+</html>
