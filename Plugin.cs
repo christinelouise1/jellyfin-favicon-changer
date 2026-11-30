@@ -1,10 +1,9 @@
 using System;
+using System.Collections.Generic;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Common.Plugins;
 using MediaBrowser.Model.Plugins;
 using MediaBrowser.Model.Serialization;
-#if V2
-#endif
 
 namespace Jellyfin.Plugin.CustomFavicon
 {
@@ -27,6 +26,12 @@ namespace Jellyfin.Plugin.CustomFavicon
             {
                 Name = Name,
                 EmbeddedResourcePath = GetType().Namespace + ".Configuration.config.html"
+            };
+            
+            yield return new PluginPageInfo
+            {
+                Name = "customfavicon.js",
+                EmbeddedResourcePath = GetType().Namespace + ".plugin.js"
             };
         }
     }
